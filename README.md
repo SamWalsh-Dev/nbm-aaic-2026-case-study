@@ -52,7 +52,7 @@ Walsh SP, Ahmadi B, Babajani-Feremi A. "Longitudinal MRI Reveals Accelerated Nuc
 ## Portfolio editions
 
 - [Portfolio poster based on the AAIC 2026 presentation](poster/AAIC_2026_Poster_Portfolio_Edition_20260722.pdf)
-- [AAIC 2026 abstract project summary and companion figures — portfolio edition](abstract/index.html)
+- [AAIC 2026 abstract project summary and companion figures — portfolio edition](https://samwalsh-dev.github.io/nbm-aaic-2026-case-study/abstract/)
 
 **Portfolio materials updated 22 July 2026 following a post-conference review.** I refined the workflow and model descriptions, verified the Figure 3 false-discovery-rate label, replaced participant imaging with a population-template schematic, and prepared aggregate-only public result figures. No analyses were rerun; the primary findings and model estimates are unchanged. These materials are not the accepted abstract or the poster as presented.
 
