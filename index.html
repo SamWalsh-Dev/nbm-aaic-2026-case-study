@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case study of a high-throughput magnetic resonance imaging workflow for longitudinal nucleus basalis of Meynert atrophy across 11,201 staged scans.">
+  <title>Longitudinal Nucleus Basalis of Meynert Atrophy Workflow | Sam Walsh</title>
+  <link rel="stylesheet" href="assets/styles.css?v=20260719-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Magnetic resonance imaging (MRI) · Alzheimer’s Association International Conference (AAIC) 2026</p>
+        <h1>Architecting a high-throughput MRI workflow to quantify longitudinal nucleus basalis of Meynert atrophy</h1>
+        <p class="lede">I independently built this workflow in six weeks. It staged 11,201 T1-weighted scans from 2,579 Alzheimer's Disease Neuroimaging Initiative (ADNI) participants. After layered image and segmentation checks, clinical-data matching, and restriction to complete model data, the primary analysis included 5,491 observations from 1,864 participants across 66 sites. It found nearly threefold faster loss of the nucleus basalis of Meynert (NBM) in participants with Alzheimer's dementia at baseline than in cognitively normal participants.</p>
+      </div>
+      <aside class="hero-note" aria-label="Project positioning">
+        <strong>What this demonstrates</strong>
+        <p>Rapid workflow architecture, automated quality control, longitudinal analysis, and scientific communication.</p>
+      </aside>
+    </div>
+    <div class="wrap metrics" aria-label="Headline project metrics">
+      <div><span>11,201</span><small>staged scans</small></div>
+      <div><span>2,579</span><small>participants represented in staged scans</small></div>
+      <div><span>5,491</span><small>observations in the primary analysis</small></div>
+      <div><span>1,864 · 66</span><small>participants · sites in the primary analysis</small></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="result" class="section wrap two-column">
+      <div>
+        <p class="section-label">Biological result</p>
+        <h2>Repeated MRI revealed differences in atrophy rates that were not evident at baseline</h2>
+        <p>Baseline NBM volume did not differ significantly among groups. Longitudinally, participants with Alzheimer's dementia lost 8.93 more cubic millimeters of NBM volume per year than cognitively normal participants (95% confidence interval, 5.31 to 12.54; p &lt; 0.0001). After Tukey adjustment, Alzheimer's dementia differed from cognitively normal, early mild cognitive impairment, and late mild cognitive impairment; the latter three groups did not clearly differ.</p>
+        <p>In a separate sensitivity analysis, longComBat harmonized repeated measurements by scanner manufacturer. The diagnostic-group comparisons pointed in the same direction and remained statistically significant, although their estimated magnitudes changed. Because harmonization was performed at the manufacturer level, site- and protocol-specific variation may remain.</p>
+      </div>
+      <figure class="rate-figure">
+        <img src="assets/figure-2-annual-nbm-atrophy-rates.png" alt="Bar chart of model-estimated annual nucleus basalis of Meynert atrophy rates by baseline diagnosis. Participants with Alzheimer's dementia have the fastest loss and differ from cognitively normal participants and those with early or late mild cognitive impairment after Tukey adjustment.">
+      </figure>
+    </section>
+
+    <section class="section section-tint">
+      <div class="wrap two-column">
+        <div>
+          <p class="section-label">Problem and constraint</p>
+          <h2>A small target, heterogeneous data, and six weeks to build the system</h2>
+          <p>The NBM is a small basal-forebrain source of cortical cholinergic input, making reproducible delineation on routine structural MRI difficult.</p>
+          <p>The data spanned sites, three scanner manufacturers, and 1.5- and 3-tesla systems. With no existing end-to-end workflow, I built the system around published components and completed the primary analysis in six weeks, then prepared the accepted AAIC abstract in three weeks.</p>
+        </div>
+        <div class="constraint-list" aria-label="System constraints">
+          <div><strong>Small anatomy</strong><span>Mask shape, volume, and spatial-plausibility checks</span></div>
+          <div><strong>Repeated measures</strong><span>Change screening and trajectory modeling</span></div>
+          <div><strong>Multi-scanner data</strong><span>Scanner-stratified screening and site-aware statistical modeling</span></div>
+          <div><strong>Fixed delivery window</strong><span>Primary analysis and conference-ready results</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section wrap workflow-section">
+      <p class="section-label">Workflow architecture</p>
+      <h2>A pretrained model was one component inside a larger scientific workflow</h2>
+      <p class="section-intro">Preassembled ADNI T1-weighted scans and metadata entered custom staging based on Brain Imaging Data Structure (BIDS) conventions. File-integrity checks and available participant reports from MRIQC, an automated image-quality assessment tool, supported scanner-aware screening. Eligible scans then entered parallel branches: DnSeg, a published pretrained NBM segmentation model, and cross-sectional Computational Anatomy Toolbox 12 (CAT12) processing for total intracranial volume and deformation fields. Their outputs converged for multilevel NBM quality control and clinical-data integration.</p>
+      <img class="workflow-diagram" src="assets/workflow-diagram.svg?v=20260720-1" alt="Fork-and-join MRI workflow. Preassembled T1-weighted images and metadata enter custom Brain Imaging Data Structure staging, file-integrity checks, and scanner-aware image-quality screening. Eligible scans enter parallel published DnSeg model and CAT12 anatomy-processing branches. Their outputs join for multilevel quality control, clinical-data integration, the final primary cohort, and separate atrophy, scanner-sensitivity, and cognition analyses.">
+      <p class="workflow-link"><a href="assets/workflow-diagram.svg?v=20260720-1">Open full-size workflow diagram</a></p>
+      <div class="architecture-choices" aria-label="Key architecture choices">
+        <div><strong>Parallel processing</strong><span>DnSeg produced native-space NBM masks while cross-sectional CAT12 independently supplied total intracranial volume estimates and deformation fields.</span></div>
+        <div><strong>Layered quality control</strong><span>Image screening came first; mask shape, volume, probabilistic-atlas spatial plausibility, longitudinal change, and scanner checks followed segmentation.</span></div>
+        <div><strong>Separated analyses</strong><span>The primary model, scanner-sensitivity analysis, and cognition models answered different questions using clearly defined cohorts.</span></div>
+      </div>
+    </section>
+
+    <section id="ownership" class="section section-dark">
+      <div class="wrap">
+        <p class="section-label">My contribution</p>
+        <h2>What I built and what I integrated</h2>
+        <div class="ownership-grid">
+          <div>
+            <h3>I designed and implemented</h3>
+            <ul>
+              <li>BIDS-based staging and Slurm batch orchestration</li>
+              <li>MRIQC integration and scanner-stratified screening</li>
+              <li>Integration of DnSeg masks with CAT12 head-size estimates and deformation fields</li>
+              <li>Automated mask, atlas-plausibility, longitudinal, and scanner checks</li>
+              <li>ADNI data assembly, models, sensitivity analyses, figures, and reporting</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Established components I integrated</h3>
+            <ul>
+              <li>Preassembled ADNI T1-weighted images and metadata</li>
+              <li>Participant-level MRIQC 22.0.1 reports</li>
+              <li>Published pretrained DnSeg v1.3 model</li>
+              <li>Cross-sectional CAT12.9 processing</li>
+              <li>JuBrain Ch4p (posterior NBM) probabilistic atlas</li>
+              <li>longComBat harmonization and mixed-effects modeling packages</li>
+            </ul>
+          </div>
+        </div>
+        <p class="boundary-note">I did not develop or train DnSeg, create MRIQC or CAT12, or build the Ch4p atlas. I connected and ran these components at scale, then turned their outputs into longitudinal data and interpretable results.</p>
+      </div>
+    </section>
+
+    <section id="scope" class="section wrap two-column">
+      <div>
+        <p class="section-label">Why the result is meaningful</p>
+        <h2>Four converging signals</h2>
+        <ol class="evidence-list">
+          <li><strong>Longitudinal sensitivity:</strong> statistically significant separation emerged in model-estimated slopes over time, not in the baseline comparison.</li>
+          <li><strong>Disease-stage differentiation:</strong> accelerated loss was strongest in participants with Alzheimer's dementia at baseline.</li>
+          <li><strong>Scanner sensitivity:</strong> diagnosis contrasts retained their direction and significance in the manufacturer-level harmonization analysis.</li>
+          <li><strong>Functional relevance:</strong> within each cognitive outcome's analysis, NBM volume was standardized across all included scans. Higher visit-level volume was associated with more favorable trajectories on four of eight outcomes after controlling the false discovery rate across all eight tests.</li>
+        </ol>
+      </div>
+      <aside class="limitations">
+        <h2>Scope and limitations</h2>
+        <ul>
+          <li>Discovery research prototype, not a supported or clinical product</li>
+          <li>Retrospective observational analysis; no causal claim</li>
+          <li>Restricting the primary analysis to observations that passed the workflow's final quality checks may introduce selection bias</li>
+          <li>No new manual-ground-truth, test-retest, or external-cohort validation</li>
+          <li>DnSeg was developed using 3-tesla data; applying it here to 1.5- and 3-tesla scans does not show equal performance across field strengths</li>
+          <li>The cognition finding is a visit-level association, not a causal or prognostic result</li>
+          <li>Not evaluated as a clinical-trial endpoint</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section section-tint">
+      <div class="wrap closing-grid">
+        <div>
+          <p class="section-label">Complementary evidence</p>
+          <h2>Research prototyping here; production engineering in my preclinical MRI work</h2>
+          <p>This project demonstrates rapid scientific workflow development and biologically meaningful analysis at scale. As a part-time MRI consultant for the Model Organism Development and Evaluation for Late-Onset Alzheimer's Disease (MODEL-AD) team at Indiana University School of Medicine, I build containerized, documented, high-throughput MRI workflows for high-performance computing and support their adoption through training and handoff. Public repositories will be linked after release review.</p>
+        </div>
+        <div class="citation">
+          <h3>AAIC 2026</h3>
+          <p>Walsh SP, Ahmadi B, Babajani-Feremi A. "Longitudinal MRI Reveals Accelerated Nucleus Basalis of Meynert Atrophy in Alzheimer's Disease Dementia." Poster 0540. Accepted abstract and in-person poster presentation.</p>
+          <p>The linked portfolio materials were refined after the conference to clarify the workflow and model descriptions, replace participant imaging with a population-template schematic, and present the public results as aggregate model displays. No analyses were rerun; the findings and model estimates are unchanged. These portfolio materials are not the accepted abstract or the poster as presented.</p>
+          <div class="links">
+            <a href="poster/AAIC_2026_Poster_Portfolio_Edition_20260722.pdf">Portfolio poster based on the AAIC 2026 presentation</a>
+            <a href="abstract/index.html">AAIC 2026 abstract project summary and companion figures — portfolio edition</a>
+            <a href="https://github.com/SamWalsh-Dev">GitHub profile</a>
+            <a href="mailto:samwalsh@ufl.edu">samwalsh@ufl.edu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Sam P. Walsh · Neuroscience doctoral student and MRI workflow architect</div>
+  </footer>
+</body>
+</html>

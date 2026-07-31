@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1110" role="img" aria-labelledby="title desc">
+  <title id="title">High-throughput magnetic resonance imaging workflow for longitudinal nucleus basalis of Meynert atrophy</title>
+  <desc id="desc">Preassembled T1-weighted scans and metadata from the Alzheimer's Disease Neuroimaging Initiative (ADNI) enter custom staging based on Brain Imaging Data Structure (BIDS) conventions, file-integrity checks, and scanner-aware screening with available reports from MRIQC, an automated image-quality assessment tool. The workflow forks into a published pretrained DnSeg branch that produces nucleus basalis of Meynert (NBM) masks and cross-sectional processing with the Computational Anatomy Toolbox 12 (CAT12). The outputs join for quality checks, including spatial plausibility against the JuBrain Ch4p probabilistic atlas, and final cohort assembly before separating into primary atrophy, manufacturer-sensitivity, and cognition analyses.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#168f8a"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#300642" flood-opacity="0.11"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1110" fill="#ffffff"/>
+
+  <g fill="none" stroke="#168f8a" stroke-width="4" marker-end="url(#arrow)">
+    <line x1="400" y1="125" x2="400" y2="165"/>
+    <line x1="400" y1="255" x2="400" y2="295"/>
+    <path d="M400 405 V435 H210 V470"/>
+    <path d="M400 405 V435 H590 V470"/>
+    <path d="M210 590 V620 H400 V655"/>
+    <path d="M590 590 V620 H400 V655"/>
+    <line x1="400" y1="755" x2="400" y2="795"/>
+    <path d="M400 895 V920 H138 V950"/>
+    <line x1="400" y1="895" x2="400" y2="950"/>
+    <path d="M400 920 H662 V950"/>
+  </g>
+
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle" filter="url(#shadow)">
+    <g transform="translate(100 35)">
+      <rect width="600" height="90" rx="16" fill="#4d0c6b"/>
+      <text x="300" y="38" font-size="25" font-weight="700" fill="#ffffff">ADNI T1-weighted scans + metadata</text>
+      <text x="300" y="69" font-size="22" fill="#f4eaf7">11,201 scans · 2,579 participants</text>
+    </g>
+
+    <g transform="translate(150 165)">
+      <rect width="500" height="90" rx="16" fill="#ffffff" stroke="#4d0c6b" stroke-width="4"/>
+      <text x="250" y="54" font-size="22" font-weight="700" fill="#23172b">Custom staging based on BIDS conventions</text>
+    </g>
+
+    <g transform="translate(100 295)">
+      <rect width="600" height="110" rx="16" fill="#ffffff" stroke="#4d0c6b" stroke-width="4"/>
+      <text x="300" y="45" font-size="24" font-weight="700" fill="#23172b">Image integrity + available MRIQC reports</text>
+      <text x="300" y="79" font-size="22" fill="#615968">Scanner-stratified image-quality screening</text>
+    </g>
+
+    <g transform="translate(45 470)">
+      <rect width="330" height="120" rx="16" fill="#f6f1f8" stroke="#4d0c6b" stroke-width="4"/>
+      <text x="165" y="40" font-size="23" font-weight="700" fill="#23172b">Published pretrained</text>
+      <text x="165" y="70" font-size="23" font-weight="700" fill="#23172b">DnSeg v1.3</text>
+      <text x="165" y="101" font-size="18" fill="#615968">Native-space NBM masks</text>
+    </g>
+
+    <g transform="translate(425 470)">
+      <rect width="330" height="120" rx="16" fill="#f6f1f8" stroke="#4d0c6b" stroke-width="4"/>
+      <text x="165" y="40" font-size="23" font-weight="700" fill="#23172b">Cross-sectional</text>
+      <text x="165" y="70" font-size="21" font-weight="700" fill="#23172b">CAT12.9 anatomy processing</text>
+      <text x="165" y="101" font-size="18" fill="#615968">Head size + deformation fields</text>
+    </g>
+
+    <g transform="translate(80 655)">
+      <rect width="640" height="100" rx="16" fill="#ffffff" stroke="#4d0c6b" stroke-width="4"/>
+      <text x="320" y="31" font-size="24" font-weight="700" fill="#23172b">Multilevel segmentation quality control</text>
+      <text x="320" y="62" font-size="18" fill="#615968">Shape and volume · probabilistic-atlas plausibility</text>
+      <text x="320" y="86" font-size="18" fill="#615968">Longitudinal change · scanner-aware outliers</text>
+    </g>
+
+    <g transform="translate(100 795)">
+      <rect width="600" height="100" rx="16" fill="#f2a20c"/>
+      <text x="300" y="39" font-size="24" font-weight="700" fill="#300642">Clinical + scanner integration</text>
+      <text x="300" y="72" font-size="20" font-weight="700" fill="#300642">5,491 primary observations · 1,864 participants · 66 sites</text>
+    </g>
+
+    <g transform="translate(25 950)">
+      <rect width="226" height="105" rx="16" fill="#ffffff" stroke="#4d0c6b" stroke-width="4"/>
+      <text x="113" y="36" font-size="20" font-weight="700" fill="#23172b">Primary longitudinal</text>
+      <text x="113" y="63" font-size="20" font-weight="700" fill="#23172b">mixed-effects model</text>
+      <text x="113" y="89" font-size="17" fill="#615968">Atrophy by diagnosis</text>
+    </g>
+
+    <g transform="translate(287 950)">
+      <rect width="226" height="105" rx="16" fill="#ffffff" stroke="#4d0c6b" stroke-width="4"/>
+      <text x="113" y="36" font-size="20" font-weight="700" fill="#23172b">Manufacturer-level</text>
+      <text x="113" y="63" font-size="20" font-weight="700" fill="#23172b">harmonization</text>
+      <text x="113" y="89" font-size="17" fill="#615968">Sensitivity analysis</text>
+    </g>
+
+    <g transform="translate(549 950)">
+      <rect width="226" height="105" rx="16" fill="#ffffff" stroke="#4d0c6b" stroke-width="4"/>
+      <text x="113" y="36" font-size="20" font-weight="700" fill="#23172b">Visit-level volume–</text>
+      <text x="113" y="63" font-size="20" font-weight="700" fill="#23172b">cognition models</text>
+      <text x="113" y="89" font-size="17" fill="#615968">Secondary analysis</text>
+    </g>
+  </g>
+
+  <text x="400" y="1092" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#4d0c6b">Three analysis paths → complementary conference findings</text>
+</svg>
